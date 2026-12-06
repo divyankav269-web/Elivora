@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const approvalList = document.getElementById("approvalList");
     const schoolList = document.getElementById("schoolList");
+    const registrationForm = document.getElementById("schoolRegistrationForm");
 
     const totalSchools = document.getElementById("totalSchools");
     const pendingSchools = document.getElementById("pendingSchools");
@@ -11,15 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const storageKey = "elivoraSchoolRequests";
 
-    let schools = JSON.parse(localStorage.getItem(storageKey));
-
-    if (!schools) {
-        schools = [
-            { id: 1, name: "Sunrise Demo School", city: "Ranchi", status: "pending" },
-            { id: 2, name: "Green Valley Demo Academy", city: "Delhi", status: "pending" },
-            { id: 3, name: "Bright Future Demo School", city: "Mumbai", status: "pending" }
-        ];
-    }
+    let schools = JSON.parse(localStorage.getItem(storageKey)) || [];
 
     function saveSchools() {
         localStorage.setItem(storageKey, JSON.stringify(schools));
@@ -40,8 +33,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function renderDashboard() {
-        const pending = schools.filter(school => school.status === "pending");
-        const approved = schools.filter(school => school.status === "approved");
+        const pending = schools.filter(s => s.status === "pending");
+        const approved = schools.filter(s => s.status === "approved");
 
         totalSchools.textContent = approved.length;
         pendingSchools.textContent = pending.length;
@@ -51,9 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
         approvalList.replaceChildren();
 
         if (pending.length === 0) {
-            const message = document.createElement("p");
-            message.textContent = "No pending school registrations.";
-            approvalList.appendChild(message);
+            approvalList.textContent = "No pending school registrations.";
         }
 
         pending.forEach(function (school) {
@@ -66,8 +57,14 @@ document.addEventListener("DOMContentLoaded", function () {
             const name = document.createElement("h3");
             name.textContent = school.name;
 
-            const city = document.createElement("p");
-            city.textContent = "Location: " + school.city;
+            const details = document.createElement("p");
+            details.textContent =
+                "City: " + school.city +
+                " | State: " + (school.state || "") +
+                " | Email: " + (school.email || "") +
+                " | Phone: " + (school.phone || "") +
+                " | Principal: " + (school.principal || "") +
+                " | Address: " + (school.address || "");
 
             const approveButton = createButton("Approve", "#15803d", function () {
                 school.status = "approved";
@@ -84,7 +81,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
             card.appendChild(name);
-            card.appendChild(city);
+            card.appendChild(details);
             card.appendChild(approveButton);
             card.appendChild(rejectButton);
             approvalList.appendChild(card);
@@ -93,9 +90,7 @@ document.addEventListener("DOMContentLoaded", function () {
         schoolList.replaceChildren();
 
         if (approved.length === 0) {
-            const message = document.createElement("p");
-            message.textContent = "No schools registered yet.";
-            schoolList.appendChild(message);
+            schoolList.textContent = "No schools registered yet.";
         }
 
         approved.forEach(function (school) {
@@ -105,6 +100,33 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    if (registrationForm) {
+        registrationForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const newSchool = {
+                id: Date.now(),
+                name: document.getElementById("schoolName").value.trim(),
+                email: document.getElementById("schoolEmail").value.trim(),
+                phone: document.getElementById("schoolPhone").value.trim(),
+                city: document.getElementById("schoolCity").value.trim(),
+                state: document.getElementById("schoolState").value.trim(),
+                principal: document.getElementById("principalName").value.trim(),
+                address: document.getElementById("schoolAddress").value.trim(),
+                status: "pending"
+            };
+
+            schools.push(newSchool);
+            saveSchools();
+            renderDashboard();
+
+            registrationForm.reset();
+
+            alert("School registration submitted successfully! It is now waiting for approval.");
+        });
+    }
+
     saveSchools();
     renderDashboard();
+
 });
