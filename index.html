@@ -4,43 +4,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elivora | Student Performance Platform</title>
+    <title>Elivora | Multi-School Platform</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1>Elivora</h1>
-        <p>Your Growth. Your Journey. Your Future.</p>
+
+    <header class="topbar">
+        <div class="brand">
+            <h1>Elivora</h1>
+            <p>Your Growth. Your Journey. Your Future.</p>
+        </div>
+        <div class="admin-label">Super Admin</div>
     </header>
 
-    <main>
-        <section class="welcome">
-            <h2>Welcome to Elivora</h2>
-            <p>Track your academic progress and discover your potential.</p>
-        </section>
+    <div class="layout">
 
-        <section class="dashboard">
-            <div class="card">
-                <h3>Academic Performance</h3>
-                <p>Monitor your academic progress.</p>
-            </div>
+        <aside class="sidebar">
+            <h3>MAIN MENU</h3>
+            <a href="#overview" class="active">Dashboard</a>
+            <a href="#schools">Schools</a>
+            <a href="#approvals">School Approvals</a>
+            <a href="#subscriptions">Subscriptions</a>
+            <a href="#users">User Management</a>
+            <a href="#analytics">Analytics</a>
+        </aside>
 
-            <div class="card">
-                <h3>Achievements</h3>
-                <p>Celebrate your accomplishments.</p>
-            </div>
+        <main class="content">
 
-            <div class="card">
-                <h3>Areas to Improve</h3>
-                <p>Identify opportunities to grow.</p>
-            </div>
+            <section id="overview">
+                <h2>Super Admin Dashboard</h2>
+                <p>Welcome to your Elivora platform control centre.</p>
 
-            <div class="card">
-                <h3>Leaderboard</h3>
-                <p>Explore student achievements.</p>
-            </div>
-        </section>
-    </main>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Schools</h3>
+                        <p id="totalSchools">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Pending Approvals</h3>
+                        <p id="pendingSchools">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Total Students</h3>
+                        <p id="totalStudents">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Total Teachers</h3>
+                        <p id="totalTeachers">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="approvals" class="panel">
+                <h2>School Registration Approvals</h2>
+                <p>Review schools requesting to join Elivora.</p>
+
+                <div id="approvalList">
+                    <p class="empty-message">
+                        No pending school registrations.
+                    </p>
+                </div>
+            </section>
+
+            <section id="schools" class="panel">
+                <h2>Registered Schools</h2>
+                <div id="schoolList">
+                    <p>No schools registered yet.</p>
+                </div>
+            </section>
+
+            <section id="subscriptions" class="panel">
+                <h2>Subscription Plans</h2>
+
+                <div class="plans-grid">
+                    <div class="plan-card">
+                        <h3>Free Plan</h3>
+                        <p>Basic platform access.</p>
+                    </div>
+
+                    <div class="plan-card">
+                        <h3>Premium Plan</h3>
+                        <p>Advanced school management features.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="users" class="panel">
+                <h2>User Management</h2>
+                <p>Manage school administrators, teachers, students and parents.</p>
+            </section>
+
+            <section id="analytics" class="panel">
+                <h2>Platform Analytics</h2>
+                <p>Monitor the growth of the Elivora platform.</p>
+            </section>
+
+        </main>
+    </div>
+
+    <footer>
+        <p>© 2026 Elivora. All rights reserved.</p>
+    </footer>
 
     <script src="script.js"></script>
 </body>
